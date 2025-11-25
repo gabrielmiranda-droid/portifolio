@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <img src="{{ url_for('static', filename='img/profile.jpg') }}" class="profile" alt="Foto de perfil">
+    <div class="hero-text">
+      <h1>{{ site.name }}</h1>
+      <p class="subtitle">{{ site.title }}</p>
+      <p class="bio">{{ site.bio }}</p>
+      <div class="hero-actions">
+        <a href="/download-cv" class="btn primary">Baixar CV</a>
+        <a href="{{ site.linkedin }}" target="_blank" class="btn outline">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <h2>Sobre mim</h2>
+  <p style="color:var(--muted); max-width:700px;">
+    Sou estudante de Engenharia da Computação na FHO, apaixonado por tecnologia,
+    acessibilidade, automação e desenvolvimento de soluções reais que impactam pessoas.
+    Tenho experiência com projetos físicos, programação e eletrônica aplicada, 
+    incluindo estrutural, Arduino e projetos de acessibilidade.
+  </p>
+</section>
+
+
+
+<section class="container section">
+  <h2>Projetos em destaque</h2>
+  <div class="grid">
+
+    {% for p in projetos %}
+      {% if not p.em_andamento %}
+      <a href="{{ url_for('projeto_detalhe', pid=p.id) }}" class="card-link" style="text-decoration:none; color:inherit;">
+        <article class="card">
+          <img src="{{ url_for('static', filename=p.imagem) }}" class="card-img" alt="{{ p.titulo }}">
+          <div class="card-body">
+            <h3>{{ p.titulo }}</h3>
+            <p>{{ p.descricao_curta }}</p>
+          </div>
+        </article>
+      </a>
+      {% endif %}
+    {% endfor %}
+
+  </div>
+</section>
+
+{% endblock %}

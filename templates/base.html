@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ site.name }} — Portfólio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="topbar">
+    <div class="container nav-inner">
+      <a href="/" class="logo">{{ site.name }}</a>
+      <div class="links">
+        <a href="/">Início</a>
+        <a href="/projetos">Projetos</a>
+        <a href="/artigos">Artigos</a>
+        <a href="/contato">Contato</a>
+        <a href="/download-cv" class="btn primary">Baixar CV</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>{{ site.name }}</strong><br>
+        {{ site.title }}<br>
+        <span>{{ site.email }}</span>
+      </div>
+      <div>
+        <a href="{{ site.linkedin }}" target="_blank">LinkedIn</a> ·
+        <a href="{{ site.github }}" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

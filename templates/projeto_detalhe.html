@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container section">
+  <div class="section-header">
+    <div class="back-links">
+      <a href="/" class="back-link">← Início</a>
+      <a href="/projetos" class="back-link">← Projetos</a>
+    </div>
+  </div>
+
+  <h1>{{ projeto.titulo }}</h1>
+  <img src="{{ url_for('static', filename=projeto.imagem) }}" class="banner" alt="{{ projeto.titulo }}">
+  <div style="margin-top: 20px;">
+      <video controls
+             poster="{{ url_for('static', filename=projeto.imagem) }}"
+             style="width:100%; max-width:480px; border-radius: 16px; display:block; margin:0 auto;">
+        <source src="{{ url_for('static', filename='videos/ponte_video.mp4') }}" type="video/mp4">
+      </video>
+  </div>
+
+
+  {% if projeto.em_andamento %}
+    <div class="status andamento large">
+      <span>Projeto em andamento</span>
+      <span class="loader"></span>
+    </div>
+    <p class="project-desc">{{ projeto.descricao }}</p>
+  {% else %}
+    <p class="project-desc">{{ projeto.descricao }}</p>
+
+    <h2>Tecnologias utilizadas</h2>
+    <ul class="tech-list">
+      {% for t in projeto.tecnologias %}
+      <li>{{ t }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+{% endblock %}

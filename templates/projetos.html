@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="container section">
+  <div class="section-header">
+    <h1>Meus Projetos</h1>
+    <a href="/" class="back-link">← Voltar ao início</a>
+  </div>
+
+  <div class="grid">
+    {% for p in projetos %}
+    <article class="card">
+      <img src="{{ url_for('static', filename=p.imagem) }}" class="card-img" alt="{{ p.titulo }}">
+      <div class="card-body">
+        <h3>{{ p.titulo }}</h3>
+        <p>{{ p.descricao_curta }}</p>
+
+        {% if p.em_andamento %}
+        <div class="status andamento">
+          <span>Projeto em andamento</span>
+          <span class="loader"></span>
+        </div>
+        {% endif %}
+
+        <a href="{{ url_for('projeto_detalhe', pid=p.id) }}" class="btn small">Ver detalhes</a>
+      </div>
+    </article></a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
